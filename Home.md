@@ -2,11 +2,11 @@ Welcome to the RSS-Librarian wiki!
 
 # How to use
 
-Go to your librarian instance ([try here](https://alternator.hstn.me/librarian.php)) and simply add your first URL.
+Go to your librarian instance ([try here](https://alternator.hstn.me/librarian.php)) and simply add your first URL. You will be assigned a 64 character-long random ID that is unique and yours.
 
 On the next page you will see **two important things**:
 1. Your *personal URL*: Store this URL in your bookmarks! This allows you to add more articles to your *personal RSS feed*.
-2. Your *persona feed*: This is your feed that you can subscribe to with your RSS/Atom reader application. It is unique and can only be managed with the *personal URL* above.
+2. Your *personal feed*: This is your feed that you can subscribe to with your RSS/Atom reader application. It is unique and can only be managed with the *personal URL* above.
 
 **It is important** - after adding your first link - to bookmark your *personal URL* somewhere so you can keep adding links to your feed (instead of creating a new one accidentally)!
 
