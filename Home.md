@@ -1,7 +1,4 @@
-<p align="center">
-  <img src="https://www.rsslibrarian.ch/style/favicon.png" /><br>
-  "Knowledge is power, store it well."
-</p>
+> "Knowledge is power, store it well."
 
 # How to use
 
@@ -86,7 +83,7 @@ For each `url` posted to RSS-Librarian, the extracted content will be added to a
 
 | Country | Adress | Contact | Comment |
 | - | - | - | - |
-| ![](https://iplookup.flagfox.net/images/h16/GB.png) | [https://alternator.hstn.me/librarian.php](https://alternator.hstn.me/librarian.php) | [@thefranke](http://github.com/thefranke/rss-librarian/issues) | Test instance |
+| :gb: | [https://alternator.hstn.me/librarian.php](https://alternator.hstn.me/librarian.php) | [@thefranke](http://github.com/thefranke/rss-librarian/issues) | Test instance |
 
 # FAQ
 
