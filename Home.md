@@ -122,7 +122,7 @@ Suppose the `admin_id` is set to `abc`. You can open `librarian.php?id=abc` and 
 
 # Public instances
 
-| Country | Adress | Contact | Comment |
+| Country | URL | Contact | Comment |
 | - | - | - | - |
 | :gb: | [https://alternator.hstn.me/librarian.php](https://alternator.hstn.me/librarian.php) | [@thefranke](http://github.com/thefranke/rss-librarian/issues) | Test instance |
 
