@@ -5,12 +5,12 @@
 Go to a [librarian instance](#public-instances) and add a first URL of an article you would like to read later. You will be assigned a 64 character-long *random ID* that is unique and yours. It is mathematically impossible to guess this ID, so unless you give it to someone no-one else can access your feed. *If you loose your ID you will have to create a new feed.*
 
 On the next page you will see **two important things**:
-1. Your *personal URL*: Store this URL in your bookmarks! This allows you to add more articles to your *personal RSS feed*.
-2. Your *personal feed*: This is your feed that you can subscribe to with your RSS/Atom reader application. It is unique and can only be managed with the *personal URL* above.
+1. Your `personal URL`: Store this URL in your bookmarks! This allows you to add more articles to your `personal RSS feed`.
+2. Your `personal feed`: This is your feed that you can subscribe to with your RSS/Atom reader application. It is unique and can only be managed with the `personal URL` above.
 
 Confirm you have bookmarked both and your feed will be created, at which point you can start adding more articles.
 
-**IMPORTANT**: After adding your first link *you need to bookmark your **personal URL*** in your browser so you can keep adding articles to your feed! **If you loose your your personal URL your feed cannot be recovered.**
+**IMPORTANT**: After adding your first link *you need to bookmark your `personal URL`* in your browser so you can keep adding articles to your feed! **If you loose your your `personal URL` your feed cannot be recovered.**
 
 ## Tools
 
@@ -32,7 +32,22 @@ On iOS and macOS you can use a `Apple Shortcut` to be able to quickly share URLs
 
 Once installed, you can click the share button in any application and share a URL to RSS-Librarian and it will be added automatically. This saves time, as you no longer need to copy and paste the URL by hand.
 
-**IMPORTANT**: This shortcut only works for one bookmarked RSS-Librarian *personal URL* (i.e. the page you use to manage your feed). It assumes that in your bookmarks there is a URL ending on `librarian.php?id=` and then appends the shared URL as a parameter.
+**IMPORTANT**: This shortcut only works for one bookmarked RSS-Librarian `personal URL` (i.e. the page you use to manage your feed). It assumes that in your bookmarks there is a URL ending on `librarian.php?id=` and then appends the shared URL as a parameter.
+
+# How it works
+
+**IMPORTANT**: This description assumes you are using the [default configuration](#configuration).
+
+RSS-Librarian has two parameters: `librarian.php?id=HASH&url=SOMEPAGE`.
+
+- `id` is a random ID for a `personal feed`. If this parameter is not supplied, RSS-Librarian will generate a new one and add a feed file corresponding to `id` into the subfolder `feeds/`.
+- `url` is a URL you submit to RSS-Librarian, whose content will be extracted and added to the feed corresponding to `id`.
+
+For each `url` posted to RSS-Librarian, the extracted content will be added to a feed file derived from `id` - if it exists in the `feeds/` folder. If it does not exist, it will be generated and written. The feed file will store a maximum of 25 entries before removing the oldest one and adding the new one.
+
+## Example
+
+Suppose your `id` is set to `123`, and `url` is `https://ohshitgit.com`, or simply put you call `librarian.php?id=123&url=https://ohshitgit.com`. In this case the content of `https://ohshitgit.com` is extracted and put into `feeds/123.xml`. You can subscribe to `feeds/123.xml` to retreive the article a feed-reader of your choice.
 
 # How to self-host
 
@@ -48,7 +63,9 @@ RSS-Librarian uses the RSS extraction of [FiveFilters](https://www.fivefilters.o
 
 To do this, [first install `composer`](https://getcomposer.org/download/) by following the instructions until you have `composer.phar` next to `librarian.php` in the directory of RSS-Librarian and execute:
 
-`php composer.phar require fivefilters/readability.php`
+```
+$ php composer.phar require fivefilters/readability.php
+```
 
 This will create a directory called `vendor` inside your checkout, which you simply upload together with `librarian.php` to your host. If the RSS-Librarian sees that the `vendor` directory exists it will switch to use the local readability functionality.
 
@@ -63,21 +80,45 @@ On first launch, RSS-Librarian will generate a file on your host called `rsslibr
 | `use_rss_format` | If true, RSS-Librarian will store feeds using [RSS 2.0](https://en.wikipedia.org/wiki/RSS). If false feeds will use the [Atom](https://en.wikipedia.org/wiki/Atom_(web_standard)) format. | `true` |
 | `dir_feeds` | This is the folder that RSS-Librarian will create and store feed files in, relative to `librarian.php`. | `feeds` |
 | `instance_contact` | Supply either text or HTL to specify how to contact you - the admin of the instance - or leave blank. | [Open a Github issue](http://github.com/thefranke/rss-librarian/issues) |
-| `icon` | An icon to use for readers and browsers when using your instance. Leave as is for the default log. | [librarius-02.svg](https://raw.githubusercontent.com/Warhammer40kGroup/wh40k-icon/master/src/svgs/librarius-02.svg) |
-| `logo` | The logo to be used on the frontpage of RSS-Librarian. Leave as is for the default log. | [librarius-02.svg](https://raw.githubusercontent.com/Warhammer40kGroup/wh40k-icon/master/src/svgs/librarius-02.svg) |
+| `icon` | An icon to use for readers and browsers when using your instance. Leave as is for the default logo. | [librarius-02.svg](https://raw.githubusercontent.com/Warhammer40kGroup/wh40k-icon/master/src/svgs/librarius-02.svg) |
+| `logo` | The logo to be used on the frontpage of RSS-Librarian. Leave as is for the default logo. | [librarius-02.svg](https://raw.githubusercontent.com/Warhammer40kGroup/wh40k-icon/master/src/svgs/librarius-02.svg) |
 | `custom_xslt` | A URI to a XSLT stylesheet file. If set, RSS-Librarian will preview feeds directly by linking to the XML files. If blank, RSS-Librarian will preview feeds through [feedreader.xyz](https://feedreader.xyz) |  |
 | `custom_css` | A custom CSS stylesheet to format RSS-Librarian's look. If blank will use the standard built-in CSS. | |
+| `admin_id` | Pregenerated random ID which instead of a feed will reveal a simple admin interface. | |
 
-# How it works
+## Instance administration
 
-**IMPORTANT**: This description assumes you are using the [default configuration](#configuration).
+## Protect sensitive information
 
-RSS-Librarian has two parameters: `librarian.php?id=HASH&url=SOMEPAGE`.
+When deploying an instance, it is crucial to prevent the configured feeds directory (default: `feeds/`) from directory listing to protect user IDs.
 
-- `id` is a random ID for a personal feed. If this parameter is not supplied, RSS-Librarian will generate a new one and add a feed file corresponding to `id` into the subfolder `feeds/`.
-- `url` is a URL you submit to RSS-Librarian, whose content will be extracted and added to the feed corresponding to `id`.
+Similarly, the configuration file contains the administrator's `admin_id` which can be used to send messages to all users. 
 
-For each `url` posted to RSS-Librarian, the extracted content will be added to a feed file derived from `id` - if it exists in the `feeds/` folder. If it does not exist, it will be generated and written. The feed file will store a maximum of 25 entries before removing the oldest one and adding the new one. If you want articles cached for a long time, either manually increase `max_items` or configure your favorite reader software to cache downloaded entries longer.
+Finally, if you want to serve feed XML files directly using your stylesheet information, ensure that your host is configured for the right mimetype.
+
+The easies solution is to add the following lines to your `.htaccess` file:
+
+```
+RewriteEngine On
+
+# Forward to librarian
+RedirectMatch 301 ^/$ /librarian.php
+
+# Protect configuration
+<Files "rsslibrarian-config.json">
+    require all denied
+    require host localhost
+</Files>
+
+# Set correct mimetype for RSS feed
+AddType application/rss+xml xml
+```
+
+## Notifications
+
+On first startup, RSS-Librarian generates a random ID which will be used for the administration interface. It is stored as `admin_id` in [the configuration file](#configuration).
+
+Suppose the `admin_id` is set to `abc`. You can open `librarian.php?id=abc` and will be presented with an alternate interface which allows you to attach a simple messsage entry to all feeds on the current instance, for instance to notify users of potential downtime, URL changes etc.
 
 # Public instances
 
@@ -89,7 +130,7 @@ For each `url` posted to RSS-Librarian, the extracted content will be added to a
 
 > Why is it called RSS-Librarian instead of Feed-Librarian? 
 
-The **RSS** in the name RSS-Librarian was used because for most people it is easier to recognize for reading feeds. RSS-Librarian supports both Atom and RSS 2.0 as a standard containers, and may even support JSON-Feeds in the future. Whilst the technology targets *feed readers*, the name is simply chosen for easier recognition.
+The **RSS** in the name RSS-Librarian was used because for most people it is easier to recognize for reading feeds. RSS-Librarian supports both Atom and RSS 2.0 as containers, and may even support JSON-Feeds in the future. Whilst the technology targets *feed readers*, the name is simply chosen for easier recognition.
 
 > Can I host my own RSS-Librarian?
 
