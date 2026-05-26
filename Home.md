@@ -21,11 +21,7 @@ Consider RSS-Librarian if you want to:
 
 Go to a [librarian instance](#public-instances) and add a first URL of an article you would like to read later. 
 
-![Initial screen - Simply paste a URL to save for later reading and press **Add to feed**.](https://github.com/user-attachments/assets/99a151ec-9fab-41ce-bcb1-3796fa00b66b)
-
 You will be assigned a 64 character-long *random ID* that is unique and yours. It is practically impossible to guess this ID, so unless you give it to someone no-one else can access your feed.
-
-![Onboarding - **Confirm** that both the personal URL and personal feed have been stored.](https://github.com/user-attachments/assets/0bedb28e-c62f-4bfb-8b1c-31b167ac93c1)
 
 On the next page you will see **two important things**:
 1. Your `personal URL`: Store this URL in your bookmarks! This allows you to add more articles to your `personal feed`.
