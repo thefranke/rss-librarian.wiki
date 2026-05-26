@@ -37,6 +37,7 @@ To subscribe to your `personal feed`, select a feed-reader software for your dev
 * [NetNewsWire (iOS/MacOS)](https://netnewswire.com/)
 * [FeedFlow (Windows/Linux)](https://www.feedflow.dev/)
 * [FeedBro (Firefox/Chrome/Brave)](https://nodetics.com/feedbro/)
+* [More...](https://gist.github.com/thefranke/63853a6f8c499dc97bc17838f6cedcc2#feed-readers)
 
 Install a feed reader and subscribe to your `personal feed`. 
 
