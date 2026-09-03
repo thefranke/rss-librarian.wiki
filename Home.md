@@ -95,7 +95,7 @@ RSS-Librarian uses the RSS extraction of [FiveFilters](https://www.fivefilters.o
 To do this, [first install `composer`](https://getcomposer.org/download/) by following the instructions until you have `composer.phar` next to `librarian.php` in the directory of RSS-Librarian and execute:
 
 ```
-$ php composer.phar require fivefilters/readability.php
+$ php composer.phar require fivefilters/readability.php:4.1.0
 ```
 
 This will create a directory called `vendor` inside your checkout, which you simply upload together with `librarian.php` to your host. If the RSS-Librarian sees that the `vendor` directory exists it will switch to use the local readability functionality.
