@@ -133,6 +133,8 @@ An optional `enclosure` field can contain an array of a URL to a file, its mime-
     'enclosure' => ['URL', 'mime/type', 0]
 ```
 
+If your custom extractor script lives in a different path, you can use `mod_custom_extractor` in the configuration file to point to that path.
+
 ## Access to walled content
 
 RSS-Librarian by default only has access to pages that are publicly accessible, meaning they are not locked behind accounts, paywalls or potentially DDos protection such as Anubis.
