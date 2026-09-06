@@ -86,7 +86,7 @@ Suppose your `id` is set to `123`, and `url` is `https://ohshitgit.com`, or simp
 
 In the most basic use-case RSS-Librarian requires you to host a single file `librarian.php`, which you can drop onto any host that supports PHP with no other requirements. Simply save [this file](https://raw.githubusercontent.com/thefranke/rss-librarian/refs/heads/main/librarian.php) and upload it to your host via your preferred SFTP application.
 
-**IMPORANT**: RSS-Librarian creates a directory and feed files inside it, as well as a configuration file `rsslibrarian-config.config` in the same directory the PHP file has been uploaded to. This requires that this directory is writable for the local group (default setting in most cases).
+**IMPORTANT**: RSS-Librarian creates a directory and feed files inside it, as well as a configuration file `rsslibrarian-config.config` in the same directory the PHP file has been uploaded to. This requires that this directory is writable for the local group (default setting in most cases).
 
 ## Adding local readability extraction
 
@@ -99,6 +99,47 @@ $ php composer.phar require fivefilters/readability.php:4.1.0
 ```
 
 This will create a directory called `vendor` inside your checkout, which you simply upload together with `librarian.php` to your host. If the RSS-Librarian sees that the `vendor` directory exists it will switch to use the local readability functionality.
+
+If your Readability checkout lives in a different path, you can use `mod_readability` in the [configuration file](#configuration) to point to that path.
+
+## Adding customized extraction
+
+Not every webpage can be extracted through Readability. As an example, webpages that do not contain content formatted as an article such as video content or pages that primarily rely on API metadata either do not nicely or not extract at all through Readability.
+
+For this purpose, or for customization, you can provide a custom PHP script to configure extraction manually. The file, by default called `custom_extractor.php`, must contain the following stub to be recognized by RSS-Librarian:
+
+```php
+function custom_extractor($url)
+{
+    return [];
+}
+```
+
+A successfully extracted page needs to, at minimum, return the following array:
+
+```php
+return [
+    'author' => '...',
+    'content' => '...',
+    'title' => '...'
+]
+```
+
+Content is supposed to follow the RSS 2.0 and Atom guidelines on minimal HTML, or be pure text.
+
+An optional `enclosure` field can contain an array of a URL to a file, its mime-type and it's length in bytes (can be just set to 0):
+
+```php
+    'enclosure' => ['URL', 'mime/type', 0]
+```
+
+## Access to walled content
+
+RSS-Librarian by default only has access to pages that are publicly accessible, meaning they are not locked behind accounts, paywalls or potentially DDos protection such as Anubis.
+
+If you wish to let RSS-Librarian have access to pages that need accounts, you can [export your cookies](https://addons.mozilla.org/en-US/firefox/addon/export-cookies-txt/) from a browser to a text file and setup RSS-Librarian to use them in the [configuration](#configuration) by pointing `cookie_file` to the exported cookies.
+
+> **IMPORTANT**: Remember to protect the cookies file on your host so as not leak login credentials!
 
 ## Configuration
 
@@ -118,6 +159,9 @@ On first launch, RSS-Librarian will generate a file on your host called `rsslibr
 | `admin_id` | Pregenerated random ID which instead of a feed will reveal a simple [admin interface](#admin-interface). | |
 | `delete_abandoned_after` | The length of time until an unmodified feed is consider abandoned. | 31536000 (1 year) |
 | `delete_bogus_after` | The length of time until a feed with maximum a single entry is considered to be an accidental feed creation, i.e. the user has created the feed and is not in posession of the feed ID anymore. | 7776000 (3 months) |
+| `mod_custom_extractor` | Point to the filepath of the custom extractor script. | `__DIR__ . '/custom_extractor.php'` |
+| `mod_readability` | Point to the filepath to a Readability pull from `composer`. | `__DIR__ . '/vendor/autoload.php'` |
+| `cookie_file` | Point to the filepath of a custom cookies.txt file. | |
 
 ## Instance administration
 
@@ -127,7 +171,7 @@ On first launch, RSS-Librarian will generate a file on your host called `rsslibr
 
 When deploying an instance, it is crucial to prevent the http server from listing files in the configured feeds directory (default: `feeds/`) to protect user IDs.
 
-The configuration file contains the administrator's `admin_id` which can be used to send messages to all users and therefore must also not be readable from the web.
+The [configuration file](#configuration) contains the administrator's `admin_id` which can be used to send messages to all users and therefore must also not be readable from the web.
 
 Finally, if you want to serve feed XML files directly using your stylesheet information, ensure that your host is configured for the right mimetype.
 
